@@ -1,0 +1,6 @@
+req_id,ts,model,input_tokens,output_tokens,cache_read,cache_write,amount,currency,status
+SUP-0001,2026-12-01 10:00:01,claude-sonnet-4-5,1200,300,800,0,0.0093,USD,ok
+SUP-0002,2026-12-01 10:00:02,claude-sonnet-4-5,1500,120,0,900,0.0109,USD,ok
+SUP-0003,2026-12-01 10:00:03,gpt-5,2000,400,1000,200,0.0124,USD,ok
+SUP-0004,2026-12-01 10:00:04,claude-sonnet-4-5,0,0,0,0,0.0000,USD,cancelled
+SUP-0005,2026-12-01 10:00:05,claude-opus-4-1,3000,600,1200,0,0.0450,USD,ok

@@ -1,0 +1,25 @@
+{
+  "_readme": [
+    "SQL 渲染参数。复制成 config/reconciliation-params.json 后填。",
+    "未填或仍含 REPLACE_WITH 的值会被 tools/render_sql.py 拒绝。",
+    "CDS_INPUT_PATH / CDS_OUTPUT_PATH 必须 DESC + 抽样确认后再填，不许猜。"
+  ],
+  "CDS_DB": "REPLACE_WITH_CDS_DB",
+  "NEWAPI_DB": "REPLACE_WITH_NEWAPI_DB",
+  "SUPPLIER_DB": "REPLACE_WITH_SUPPLIER_DB",
+  "SCRATCH_DB": "REPLACE_WITH_SCRATCH_DB",
+  "START_TS": "2026-12-01 00:00:00",
+  "END_TS": "2026-12-02 00:00:00",
+  "CDS_INPUT_PATH": "$.REPLACE_WITH_INPUT_FIELD",
+  "CDS_OUTPUT_PATH": "$.REPLACE_WITH_OUTPUT_FIELD",
+  "CDS_INPUT_IS_NET": "true",
+  "SUPPLIER_INPUT_IS_NET": "false",
+  "SUPPLIER_CACHE_WRITE_TOTAL_EXPR": "COALESCE(TRY_CAST(NULLIF(TRIM(r.cache_write_total_tokens), '') AS BIGINT), 0)",
+  "SUPPLIER_BILLING_KEY_EXPR": "CONCAT_WS('|', r.supplier_request_id, r.supplier_ts, r.cost_total)",
+  "SUPPLIER_TABLE": "sup_raw",
+  "BATCH_ID": "REPLACE_WITH_BATCH_ID",
+  "SOURCE_FILE": "REPLACE_WITH_SOURCE_FILE",
+  "FILE_SHA256": "REPLACE_WITH_SHA256",
+  "LOADED_AT": "REPLACE_WITH_LOADED_AT",
+  "REPORT_CURRENCY": "USD"
+}

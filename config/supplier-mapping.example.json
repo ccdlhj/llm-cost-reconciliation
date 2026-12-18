@@ -1,0 +1,71 @@
+{
+  "_readme": [
+    "供应商文件字段映射。每一列都必须由使用者确认后把 confirmed 置为 true，否则 tools/supplier_intake.py validate-mapping 会阻断。",
+    "canonical 取值固定，分析 SQL 只认这些名字；源文件列名写在 source_column。",
+    "不要在 meaning 里写推断：写使用者答复的原话摘要。",
+    "本文件是模板，复制成 config/supplier-mapping.json 后再填。"
+  ],
+  "file": {
+    "vendor": "REPLACE_WITH_VENDOR",
+    "period_start": "YYYY-MM-DD",
+    "period_end": "YYYY-MM-DD",
+    "timezone": "REPLACE_WITH_TZ",
+    "currency": "REPLACE_WITH_CURRENCY",
+    "grain": "request | attempt | daily_aggregate",
+    "row_count": 0,
+    "sha256": "REPLACE_WITH_SHA256",
+    "batch_id": "REPLACE_WITH_BATCH_ID",
+    "confirmed_by": "",
+    "confirmed_at": ""
+  },
+  "semantics": {
+    "Q1_grain": {"answer": "", "answered": false},
+    "Q2_failed_cancelled_billed": {"answer": "", "answered": false},
+    "Q3_input_net_of_cache": {"answer": "", "answered": false},
+    "Q4_cache_columns_and_tiers": {"answer": "", "answered": false},
+    "Q5_output_includes_thinking": {"answer": "", "answered": false},
+    "Q6_amount_scope_tax_discount_markup": {"answer": "", "answered": false},
+    "Q7_currency_and_fx": {"answer": "", "answered": false},
+    "Q8_time_semantics_tz": {"answer": "", "answered": false},
+    "Q9_period_boundary": {"answer": "", "answered": false},
+    "Q10_duplicate_adjustment_rows": {"answer": "", "answered": false},
+    "Q11_billing_row_key": {"answer": "", "answered": false},
+    "Q12_matches_invoice": {"answer": "", "answered": false}
+  },
+  "billing_row_key": ["REPLACE_WITH_COLUMN_1", "REPLACE_WITH_COLUMN_2"],
+  "columns": [
+    {
+      "source_column": "REPLACE_WITH_COLUMN_NAME",
+      "canonical": "supplier_request_id",
+      "meaning": "REPLACE_WITH_USER_ANSWER",
+      "unit": "text",
+      "confirmed": false,
+      "confirmed_by": "",
+      "confirmed_at": "",
+      "ignore_reason": ""
+    }
+  ],
+  "_canonical_values": [
+    "supplier_request_id",
+    "supplier_ts",
+    "model",
+    "provider",
+    "input_tokens",
+    "output_tokens",
+    "cache_read_tokens",
+    "cache_write_5m_tokens",
+    "cache_write_1h_tokens",
+    "cache_write_total_tokens",
+    "gpt_cache_write_tokens",
+    "cost_total",
+    "cost_input",
+    "cost_output",
+    "cost_cache_read",
+    "cost_cache_write",
+    "currency",
+    "status",
+    "invoice_id",
+    "ignore"
+  ],
+  "_unit_values": ["tokens", "currency", "text", "datetime", "ratio"]
+}

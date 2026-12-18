@@ -1,0 +1,170 @@
+{
+  "file": {
+    "vendor": "TESTFIXTURE",
+    "period_start": "2026-12-01",
+    "period_end": "2026-12-01",
+    "timezone": "UTC",
+    "currency": "USD",
+    "grain": "request",
+    "row_count": 5,
+    "sha256": "94fdc73f9a96098b4433624d8de5a9169fa1083c62d5b7e2b44899bf2915979f",
+    "batch_id": "TESTFIX-20261201",
+    "confirmed_by": "selftest",
+    "confirmed_at": "2026-12-18"
+  },
+  "semantics": {
+    "Q1_grain": {
+      "answer": "每次请求一行（测试数据）",
+      "answered": true
+    },
+    "Q2_failed_cancelled_billed": {
+      "answer": "测试数据：cancelled 行金额为 0",
+      "answered": true
+    },
+    "Q3_input_net_of_cache": {
+      "answer": "测试数据：input_tokens 已扣缓存",
+      "answered": true
+    },
+    "Q4_cache_columns_and_tiers": {
+      "answer": "cache_read/cache_write 两列，不区分档位",
+      "answered": true
+    },
+    "Q5_output_includes_thinking": {
+      "answer": "否",
+      "answered": true
+    },
+    "Q6_amount_scope_tax_discount_markup": {
+      "answer": "标价×用量，不含税",
+      "answered": true
+    },
+    "Q7_currency_and_fx": {
+      "answer": "USD，无换算",
+      "answered": true
+    },
+    "Q8_time_semantics_tz": {
+      "answer": "请求时间，UTC",
+      "answered": true
+    },
+    "Q9_period_boundary": {
+      "answer": "UTC 自然日，左闭右开",
+      "answered": true
+    },
+    "Q10_duplicate_adjustment_rows": {
+      "answer": "无",
+      "answered": true
+    },
+    "Q11_billing_row_key": {
+      "answer": "req_id",
+      "answered": true
+    },
+    "Q12_matches_invoice": {
+      "answer": "是（测试数据）",
+      "answered": true
+    }
+  },
+  "billing_row_key": [
+    "supplier_request_id"
+  ],
+  "columns": [
+    {
+      "source_column": "req_id",
+      "canonical": "supplier_request_id",
+      "meaning": "测试：请求ID",
+      "unit": "text",
+      "confirmed": true,
+      "confirmed_by": "selftest",
+      "confirmed_at": "2026-12-18",
+      "ignore_reason": ""
+    },
+    {
+      "source_column": "ts",
+      "canonical": "supplier_ts",
+      "meaning": "测试：请求时间",
+      "unit": "datetime",
+      "confirmed": true,
+      "confirmed_by": "selftest",
+      "confirmed_at": "2026-12-18",
+      "ignore_reason": ""
+    },
+    {
+      "source_column": "model",
+      "canonical": "model",
+      "meaning": "测试：模型",
+      "unit": "text",
+      "confirmed": true,
+      "confirmed_by": "selftest",
+      "confirmed_at": "2026-12-18",
+      "ignore_reason": ""
+    },
+    {
+      "source_column": "input_tokens",
+      "canonical": "input_tokens",
+      "meaning": "测试：输入(已扣缓存)",
+      "unit": "tokens",
+      "confirmed": true,
+      "confirmed_by": "selftest",
+      "confirmed_at": "2026-12-18",
+      "ignore_reason": ""
+    },
+    {
+      "source_column": "output_tokens",
+      "canonical": "output_tokens",
+      "meaning": "测试：输出",
+      "unit": "tokens",
+      "confirmed": true,
+      "confirmed_by": "selftest",
+      "confirmed_at": "2026-12-18",
+      "ignore_reason": ""
+    },
+    {
+      "source_column": "cache_read",
+      "canonical": "cache_read_tokens",
+      "meaning": "测试：缓存读",
+      "unit": "tokens",
+      "confirmed": true,
+      "confirmed_by": "selftest",
+      "confirmed_at": "2026-12-18",
+      "ignore_reason": ""
+    },
+    {
+      "source_column": "cache_write",
+      "canonical": "cache_write_total_tokens",
+      "meaning": "测试：缓存写合计",
+      "unit": "tokens",
+      "confirmed": true,
+      "confirmed_by": "selftest",
+      "confirmed_at": "2026-12-18",
+      "ignore_reason": ""
+    },
+    {
+      "source_column": "amount",
+      "canonical": "cost_total",
+      "meaning": "测试：金额",
+      "unit": "currency",
+      "confirmed": true,
+      "confirmed_by": "selftest",
+      "confirmed_at": "2026-12-18",
+      "ignore_reason": ""
+    },
+    {
+      "source_column": "currency",
+      "canonical": "currency",
+      "meaning": "测试：币种",
+      "unit": "text",
+      "confirmed": true,
+      "confirmed_by": "selftest",
+      "confirmed_at": "2026-12-18",
+      "ignore_reason": ""
+    },
+    {
+      "source_column": "status",
+      "canonical": "status",
+      "meaning": "测试：状态",
+      "unit": "text",
+      "confirmed": true,
+      "confirmed_by": "selftest",
+      "confirmed_at": "2026-12-18",
+      "ignore_reason": ""
+    }
+  ]
+}

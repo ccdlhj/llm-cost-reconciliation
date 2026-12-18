@@ -1,0 +1,27 @@
+{
+  "_readme": [
+    "Doris 只读 MCP 配置示例。复制到 Claude Code 的 MCP 配置位置后按实际发布方式填写。",
+    "本项目所有查询都跑在 Doris（MySQL 协议）上，不要换成通用数据库 MCP。",
+    "务必使用只读账号；暂存库写权限单独授予，不要用同一个账号。",
+    "凭据只放环境变量或密钥管理，禁止写进本文件或提交到 Git。"
+  ],
+  "mcpServers": {
+    "doris-readonly": {
+      "command": "REPLACE_WITH_DORIS_MCP_LAUNCH_COMMAND",
+      "args": ["REPLACE_WITH_ARGS"],
+      "env": {
+        "DB_HOST": "REPLACE_WITH_FE_HOST",
+        "DB_PORT": "9030",
+        "DB_USER": "READONLY_USER",
+        "DB_PASSWORD": "LOAD_FROM_SECRET_STORE",
+        "DB_DATABASE": "REPLACE_WITH_DEFAULT_DB"
+      }
+    }
+  },
+  "_notes": [
+    "Apache Doris 社区提供 doris-mcp-server，启动命令与所需环境变量以官方仓库 README 为准，此处不写死版本号与参数名。",
+    "接入后先跑 sql/00_session_setup.sql 的探针，确认 json_extract_*、TRY_CAST、time_zone 三项行为符合预期。",
+    "MCP 侧建议只暴露 SELECT 与元数据查询；DDL/DML 走人工或单独审批通道。",
+    "若 MCP 不可用，用 mysql 客户端（Doris 兼容 MySQL 协议）执行 sql/ 下的文件即可，不要因此改写 SQL 方言。"
+  ]
+}

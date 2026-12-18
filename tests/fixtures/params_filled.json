@@ -1,0 +1,15 @@
+{
+  "CDS_DB": "maas",
+  "NEWAPI_DB": "ods_newapi",
+  "SUPPLIER_DB": "ods_supplier",
+  "SCRATCH_DB": "scratch_recon",
+  "START_TS": "2026-12-01 00:00:00",
+  "END_TS": "2026-12-02 00:00:00",
+  "CDS_INPUT_PATH": "$.input_usage",
+  "CDS_OUTPUT_PATH": "$.output_usage",
+  "CDS_INPUT_IS_NET": "true",
+  "SUPPLIER_INPUT_IS_NET": "true",
+  "SUPPLIER_TABLE": "sup_raw",
+  "BATCH_ID": "TESTFIX-20261201",
+  "REPORT_CURRENCY": "USD"
+}

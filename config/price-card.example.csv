@@ -1,0 +1,5 @@
+﻿价格卡：金额单位一律「每 100 万 token」，币种与账单一致；confirmed=1 才参与价格效应计算。
+带 _supplier 后缀的列是供应商单价，用于 price_effect；填不出就留空，price_effect 会算成 NULL 而不是 0。
+model,currency,effective_from,effective_to,price_input,price_output,price_cache_read,price_cache_write_5m,price_cache_write_1h,price_gpt_cache_write,price_input_supplier,price_output_supplier,price_cache_read_supplier,price_cache_write_5m_supplier,price_cache_write_1h_supplier,price_gpt_cache_write_supplier,confirmed,confirmed_by,confirmed_at
+claude-sonnet-4-5,USD,2026-01-01,2099-12-31,3,15,0.3,3.75,6,0,,,0.3,3.75,6,,0,,
+REPLACE_WITH_MODEL,REPLACE_WITH_CURRENCY,2026-01-01,2099-12-31,,,,,,,,,,,,,0,,
